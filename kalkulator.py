@@ -655,6 +655,7 @@ elif mode == "Pythagoras & Trigonometri":
                 # Sudut
                 angle_a = math.degrees(math.acos(b/c))
                 st.info(f"Sudut alas: {angle_a:.2f}°")
+                add_to_history("Pythagoras (Miring)", f"a={a}, b={b}", f"c: {c:.2f}, Sudut: {angle_a:.2f}°")
                 plot_triangle_trig(a, b, c, angle_a)
                 
         else:
@@ -673,6 +674,7 @@ elif mode == "Pythagoras & Trigonometri":
                     a = missing_side
                     angle_a = math.degrees(math.acos(b/c))
                     st.info(f"Sudut: {angle_a:.2f}°")
+                    add_to_history("Pythagoras (Sisi)", f"c={c}, known={known_side}", f"Sisi Lain: {missing_side:.2f}, Sudut: {angle_a:.2f}°")
                     plot_triangle_trig(a, b, c, angle_a)
 
     with tab2:
@@ -692,6 +694,7 @@ elif mode == "Pythagoras & Trigonometri":
                 c3.metric("Tan", f"{val_tan:.4f}")
                 
                 # Visualisasi segitiga satuan (jika sudut < 90)
+                add_to_history("Trigonometri", f"Sudut={deg}°", f"Sin: {val_sin:.2f}, Cos: {val_cos:.2f}, Tan: {val_tan:.2f}")
                 if 0 < deg < 90:
                     st.write("Visualisasi pada Segitiga Siku-siku (hypotenuse = 1):")
                     plot_triangle_trig(val_sin, val_cos, 1.0, deg)
@@ -731,6 +734,8 @@ elif mode == "Pythagoras & Trigonometri":
                             a = math.sin(rad)
                             b = math.cos(rad)
                         plot_triangle_trig(a, b, c, deg)
+                    
+                    add_to_history("Trigonometri (Inv)", f"Input={val_type}={val}", f"Sudut: {deg:.2f}°")
 
 elif mode == "Komparasi (3D)":
     st.header("Komparasi Bangun Ruang")
